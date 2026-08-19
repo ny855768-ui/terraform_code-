@@ -1,0 +1,25 @@
+module"resource_group"{
+    source="../../module/azurerm_resource_group"
+    rgs_groups=var.rgs
+}
+module"virtual_network"{
+    depends_on=[module.resource_group]
+    source="../../module/azurerm_vnet"
+    vnets=var.vnets
+}
+module"subnets"{
+    depends_on=[module.virtual_network]
+    source="../../module/azurerm_backend_subnet"
+    snet=var.subnets
+}
+module"public_ip"{
+    depends_on=[module.resource_group]
+    source="../../module/azurerm_public_ip"
+    public_ips=var.pips
+}
+module"virtual_machines"{
+    depends_on=[module.subnets]
+    source="../../module/azurerm_virtual_machine"
+    vms=var.vms
+
+}

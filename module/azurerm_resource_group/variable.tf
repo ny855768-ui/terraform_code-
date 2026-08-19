@@ -1,0 +1,2 @@
+variable"rgs_groups" {
+}
